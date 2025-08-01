@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>إنشاء إعلان - Tijara18</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0 auto;
+      padding: 0 10px;
+      background-color: #f2f2f2;
+      width: 100%;
+      max-width: 1000px;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px 15px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header button {
+      background-color: white;
+      color: #003366;
+      border: none;
+      padding: 12px 18px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      white-space: nowrap;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header button:hover {
+      background-color: #002244;
+      color: white;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #003366;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button[type="submit"] {
+      background-color: #003366;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #002244;
+    }
+
+    .success-message {
+      color: green;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #003366;
+      text-decoration: underline;
+      font-size: 15px;
+    }
+
+    #toggleLang {
+      position: fixed;
+      bottom: 20px;
+      left: 15px;
+      background: rgba(0, 51, 102, 0.8);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 35px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      z-index: 9999;
+      user-select: none;
+      transition: background 0.3s;
+    }
+
+    #toggleLang:hover {
+      background: rgba(0, 51, 102, 1);
+    }
+
+    /* واجهة تسجيل الدخول */
+    #overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      font-size: 18px;
+      text-align: center;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+
+    #overlay button {
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #overlay .login-btn {
+      background-color: #ffffff;
+      color: #003366;
+    }
+
+    #overlay .register-btn {
+      background-color: #003366;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button id="homeBtn" onclick="location.href='index.html'">الرئيسية</button>
+    <button id="profileBtn" onclick="location.href='profile.html'">الملف الشخصي</button>
+    <button id="loginBtn" onclick="location.href='login.html'">تسجيل الدخول</button>
+  </header>
+
+  <div class="form-container">
+    <h2 id="formTitle">إنشاء إعلان جديد</h2>
+
+    <input type="text" id="productName" placeholder="اسم المنتج" />
+    <input type="number" id="productPrice" placeholder="سعر المنتج (بالدينار)" />
+    <textarea id="productDesc" placeholder="وصف المنتج"></textarea>
+
+    <select id="productProvince">
+      <option value="" disabled selected>اختر المحافظة</option>
+      <option>دهوك</option>
+      <option>أربيل</option>
+      <option>السليمانية</option>
+      <option>ديالى</option>
+      <option>بابل</option>
+      <option>الموصل</option>
+      <option>بغداد</option>
+      <option>البصرة</option>
+      <option>الكوت</option>
+      <option>واسط</option>
+      <option>ذي قار</option>
+      <option>الناصرية</option>
+      <option>كربلاء</option>
+      <option>النجف</option>
+      <option>السماوة</option>
+      <option>المثنى</option>
+      <option>الديوانية</option>
+      <option>الأنبار</option>
+    </select>
+
+    <input type="text" id="productArea" placeholder="اسم المنطقة" />
+    <input type="text" id="productContact" placeholder="رقم أو بريد التواصل" />
+    <input type="file" id="productImage" />
+
+    <button type="submit" onclick="publishAd()" id="publishBtn">نشر</button>
+    <p class="success-message" id="publishMsg"></p>
+    <a href="index.html" id="backLink">العودة للرئيسية</a>
+  </div>
+
+  <button id="toggleLang" onclick="toggleLanguage()">عربي ⇄ English</button>
+
+  <!-- واجهة حظر النشر بدون تسجيل دخول -->
+  <div id="overlay">
+    <p style="margin-bottom: 20px; font-size: 22px;">🚫 لا يمكنك نشر إعلان قبل تسجيل الدخول أو إنشاء حساب.</p>
+    <div style="display: flex; gap: 20px;">
+      <button class="login-btn" onclick="location.href='login.html'">تسجيل الدخول</button>
+      <button class="register-btn" onclick="location.href='register.html'">إنشاء حساب</button>
+    </div>
+  </div>
+
+  <script>
+    let isArabic = true;
+
+    // تغيير اللغة
+    function toggleLanguage() {
+      isArabic = !isArabic;
+
+      document.documentElement.lang = isArabic ? 'ar' : 'en';
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+
+      document.getElementById("toggleLang").textContent = isArabic ? "عربي ⇄ English" : "English ⇄ عربي";
+      document.getElementById("formTitle").textContent = isArabic ? "إنشاء إعلان جديد" : "Create New Ad";
+      document.getElementById("productName").placeholder = isArabic ? "اسم المنتج" : "Product Name";
+      document.getElementById("productPrice").placeholder = isArabic ? "سعر المنتج (بالدينار)" : "Price (IQD)";
+      document.getElementById("productDesc").placeholder = isArabic ? "وصف المنتج" : "Product Description";
+      document.getElementById("productArea").placeholder = isArabic ? "اسم المنطقة" : "Area";
+      document.getElementById("productContact").placeholder = isArabic ? "رقم أو بريد التواصل" : "Contact Info";
+      document.getElementById("publishBtn").textContent = isArabic ? "نشر" : "Publish";
+      document.getElementById("backLink").textContent = isArabic ? "العودة للرئيسية" : "Back to Home";
+
+      document.getElementById("homeBtn").textContent = isArabic ? "الرئيسية" : "Home";
+      document.getElementById("profileBtn").textContent = isArabic ? "الملف الشخصي" : "Profile";
+      document.getElementById("loginBtn").textContent = isArabic ? "تسجيل الدخول" : "Login";
+    }
+
+    // محاكاة حالة تسجيل الدخول (غير مسجل دخول حالياً)
+    const userLoggedIn = false;
+
+    // إظهار/إخفاء الواجهة
+    if (userLoggedIn) {
+      document.getElementById('overlay').style.display = 'none';
+    }
+
+    function publishAd() {
+      if (!userLoggedIn) {
+        alert("يرجى تسجيل الدخول أولاً.");
+        return;
+      }
+
+      const name = document.getElementById('productName').value.trim();
+      const price = document.getElementById('productPrice').value.trim();
+      const desc = document.getElementById('productDesc').value.trim();
+      const province = document.getElementById('productProvince').value;
+      const area = document.getElementById('productArea').value.trim();
+      const contact = document.getElementById('productContact').value.trim();
+
+      if (!name || !price || !desc || !province || !area || !contact) {
+        alert(isArabic ? "يرجى تعبئة جميع الحقول المطلوبة." : "Please fill out all required fields.");
+        return;
+      }
+
+      const msg = document.getElementById('publishMsg');
+      msg.textContent = isArabic ? "تم النشر بنجاح ✅" : "Ad published successfully ✅";
+      setTimeout(() => { msg.textContent = ""; }, 3000);
+    }
+  </script>
+
+</body>
+</html>

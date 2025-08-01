@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تسجيل الدخول - Tijara18</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0 auto;
+      padding: 0 10px;
+      width: 100%;
+      max-width: 1000px;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px 15px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header button {
+      background-color: white;
+      color: #003366;
+      border: none;
+      padding: 12px 18px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      white-space: nowrap;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header button:hover {
+      background-color: #002244;
+      color: white;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #003366;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button[type="submit"] {
+      background-color: #003366;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #002244;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #003366;
+      text-decoration: underline;
+      font-size: 15px;
+    }
+
+    #successMessage {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    #toggleLang {
+      position: fixed;
+      bottom: 20px;
+      left: 15px;
+      background: rgba(0, 51, 102, 0.8);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 35px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      z-index: 9999;
+      user-select: none;
+      transition: background 0.3s;
+    }
+
+    #toggleLang:hover {
+      background: rgba(0, 51, 102, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button id="homeBtn" onclick="location.href='index.html'">الرئيسية</button>
+    <button id="registerBtn" onclick="location.href='register.html'">إنشاء حساب</button>
+  </header>
+
+  <div class="form-container">
+    <h2 id="formTitle">تسجيل الدخول</h2>
+
+    <input type="text" id="username" placeholder="اسم المستخدم">
+    <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <input type="text" id="phone" placeholder="رقم الهاتف">
+
+    <button type="submit" onclick="login()" id="loginBtn">تسجيل الدخول</button>
+
+    <p id="successMessage" style="display:none;">تم التسجيل بنجاح! جارٍ التوجيه...</p>
+    <a href="register.html" id="registerLink">إنشاء حساب</a>
+    <a href="index.html" id="backLink">العودة للرئيسية</a>
+  </div>
+
+  <button id="toggleLang" onclick="toggleLanguage()">عربي ⇄ English</button>
+
+  <script>
+    let isArabic = true;
+
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const successMessage = document.getElementById("successMessage");
+
+      if (username && email && password && phone) {
+        successMessage.textContent = isArabic ? "تم التسجيل بنجاح! جارٍ التوجيه..." : "Login successful! Redirecting...";
+        successMessage.style.display = "block";
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 2000);
+      } else {
+        alert(isArabic ? "يرجى تعبئة جميع الحقول!" : "Please fill out all fields!");
+      }
+    }
+
+    function toggleLanguage() {
+      isArabic = !isArabic;
+
+      document.documentElement.lang = isArabic ? 'ar' : 'en';
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+
+      document.getElementById("toggleLang").textContent = isArabic ? "عربي ⇄ English" : "English ⇄ عربي";
+      document.getElementById("formTitle").textContent = isArabic ? "تسجيل الدخول" : "Login";
+      document.getElementById("username").placeholder = isArabic ? "اسم المستخدم" : "Username";
+      document.getElementById("email").placeholder = isArabic ? "البريد الإلكتروني" : "Email";
+      document.getElementById("password").placeholder = isArabic ? "كلمة المرور" : "Password";
+      document.getElementById("phone").placeholder = isArabic ? "رقم الهاتف" : "Phone";
+      document.getElementById("loginBtn").textContent = isArabic ? "تسجيل الدخول" : "Login";
+      document.getElementById("registerLink").textContent = isArabic ? "إنشاء حساب" : "Create Account";
+      document.getElementById("backLink").textContent = isArabic ? "العودة للرئيسية" : "Back to Home";
+      document.getElementById("homeBtn").textContent = isArabic ? "الرئيسية" : "Home";
+      document.getElementById("registerBtn").textContent = isArabic ? "إنشاء حساب" : "Register";
+    }
+  </script>
+
+</body>
+</html>
